@@ -27,14 +27,14 @@ Before Front Desk, that is where things fell through. The first automated versio
 
 ```mermaid
 flowchart TD
-    A["Six inboxes<br/>+ website form"] --> B["Gate<br/>machine mail set aside"]
-    B --> C["Context packet<br/>HubSpot, Stripe, the order,<br/>live prices from site code"]
+    A["Six inboxes<br/>+ website form"] --> B["Gate<br/>machine mail<br/>set aside"]
+    B --> C["Context packet<br/>HubSpot, Stripe,<br/>the order,<br/>live prices"]
     C --> D{"Decide"}
-    D -->|"reply"| E["Draft in Ryan's voice<br/>checked by guards"]
+    D -->|"reply"| E["Draft in<br/>Ryan's voice,<br/>checked by guards"]
     D -->|"needs Ryan"| F["Escalation<br/>with memory"]
     D -->|"not ours"| G["Skip or ignore,<br/>with a reason"]
-    E --> H["A person sends it"]
-    H --> I["Follow-through<br/>invoice, reissue,<br/>seat move, access,<br/>follow-ups"]
+    E --> H["A person<br/>sends it"]
+    H --> I["Follow-through<br/>invoice, reissue,<br/>seat move,<br/>access,<br/>follow-ups"]
     F --> J["Digest to Ryan"]
     I --> J
     J -->|"Ryan replies: A12 yes"| I
