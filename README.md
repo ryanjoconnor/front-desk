@@ -1,4 +1,4 @@
-# Front Desk
+<img src="assets/hero.svg" width="100%" alt="Front Desk: answers customer email, then does what the reply promised. A reply Ryan sent promises a seat move; within ten minutes Front Desk moves the seat, checks the platform shows it, and notes it on the HubSpot deal.">
 
 Front Desk runs customer operations for Superintelligent's training business. It reads every customer email and every website enquiry, pulls what HubSpot, Stripe and our training platform know about the person, drafts the reply in my voice, and then does what the reply said: it creates the invoice, reissues the one that expired, moves the seat, extends the access, and follows up when we are the ones waiting.
 
@@ -6,7 +6,13 @@ A person still approves and sends every reply to a customer. Front Desk does eve
 
 > **Published as a reference, not a package.** Front Desk is in production and depends on our Gmail, HubSpot, Stripe and training platform, so it will not run as-is. The [excerpts](excerpts/) do run on their own: `npm test`.
 
-## At a glance
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img src="assets/stats-light.svg" alt="11 systems connected, 4 scheduled jobs, 361 tests each naming the failure it guards, 406 inbox threads handled, 65 of 72 escalations raised and closed." width="100%">
+</picture>
+
+<details>
+<summary><b>The 11 systems, and the rest of the numbers</b></summary>
 
 | | |
 |---|---|
@@ -17,28 +23,25 @@ A person still approves and sends every reply to a customer. Front Desk does eve
 | **Changes** | 79 since 9 September 2026 |
 | **On its records (December 2026)** | 406 inbox threads handled, 35 website leads answered, 72 escalations raised (65 closed), 79 customer conversations tracked |
 
+</details>
+
 ## The problem it solves
 
 Training customers write in about everything at once: which program, what it costs for 12 people, an invoice their AP team can file, a seat that went to the wrong address, a cohort that no longer works, a procurement portal, a refund. The answers live in four systems, and most of them end in a change someone has to make after the email goes out.
 
 Before Front Desk, that is where things fell through. The first automated version died three days after launch and nobody noticed for six weeks, by which point 80 threads were untriaged and 22 had no reply from us at all. Website leads sat for up to eight days behind test submissions. Customers replied to an address nobody watched. One buyer was told three times in nineteen days that an invoice was on its way, and none existed. Every one of those is now a rule, and most of the rules are enforced in code: [the full log](docs/rules-from-failures.md).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
+  <img src="assets/timeline-light.svg" alt="A timeline from July to December 2026: 24 failures, each now a rule, 17 of them enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
+</picture>
+
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Six inboxes<br/>+ website form"] --> B["Gate<br/>machine mail<br/>set aside"]
-    B --> C["Context packet<br/>HubSpot, Stripe,<br/>the order,<br/>live prices"]
-    C --> D{"Decide"}
-    D -->|"reply"| E["Draft in<br/>Ryan's voice,<br/>checked by guards"]
-    D -->|"needs Ryan"| F["Escalation<br/>with memory"]
-    D -->|"not ours"| G["Skip or ignore,<br/>with a reason"]
-    E --> H["A person<br/>sends it"]
-    H --> I["Follow-through<br/>invoice, reissue,<br/>seat move,<br/>access,<br/>follow-ups"]
-    F --> J["Digest to Ryan"]
-    I --> J
-    J -->|"Ryan replies: A12 yes"| I
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img src="assets/flow-light.svg" alt="Eight steps: read, gather, decide, draft, a person sends it, act, verify, follow up. Sending is the only human step and counts as the approval. Decide can also escalate to Ryan's digest or skip with a reason." width="100%">
+</picture>
 
 **It reads everything first.** For each thread it builds one packet: who the person is, their company, every form they filled in, the pages they clicked, their orders and who sits in each seat, every email exchanged with them in any thread, and live payment status from Stripe. Prices and cohort dates come from the registration site's production source code, never from a copy, so Front Desk can never quote a number the site does not charge. The packet shapes the reply and is never quoted in it: nobody gets an email that says "I saw you were on the pricing page".
 
