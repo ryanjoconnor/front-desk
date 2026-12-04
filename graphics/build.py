@@ -274,8 +274,7 @@ def timeline(theme, md_path):
 if __name__ == "__main__":
     log = sys.argv[2] if len(sys.argv) > 2 else str(pathlib.Path(__file__).resolve().parent.parent / "docs" / "rules-from-failures.md")
     write(f"{OUT}/hero.svg", hero())
-    for th in ("light", "dark"):
-        write(f"{OUT}/stats-{th}.svg", stats(th))
-        write(f"{OUT}/flow-{th}.svg", flow(th))
-        write(f"{OUT}/timeline-{th}.svg", timeline(th, log))
+    write_themed(f"{OUT}/stats.svg", stats)
+    write_themed(f"{OUT}/flow.svg", flow)
+    write_themed(f"{OUT}/timeline.svg", lambda th: timeline(th, log))
     print("wrote", OUT)

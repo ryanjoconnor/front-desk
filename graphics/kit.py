@@ -4,8 +4,10 @@ Matches ryanjoconnor.com: Hanken Grotesk, paper and ink, one red accent, and the
 per-agent card colors from the site's "AI agents I built" section.
 """
 import base64
+import difflib
 import html
 import pathlib
+import re
 
 HERE = pathlib.Path(__file__).parent
 FONT_FILE = HERE / "hanken-latin.woff2"
@@ -93,6 +95,62 @@ def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content)
     return path
+
+
+_TOK = re.compile(r"""(#[0-9a-fA-F]{3,8}\b|"[^"]*"|'[^']*'|[^\s"'#<>=]+|[<>=]|\s+|.)""", re.S)
+
+
+def themed(light, dark):
+    """One SVG for both of GitHub's themes: the light drawing, which turns into the dark one when the
+    viewer is in dark mode (a prefers-color-scheme rule inside the SVG).
+
+    Why one file: GitHub's phone app shows a plain <img> but cannot load the dark source of a
+    <picture>, so a light/dark pair broke there. The two drawings must be the same apart from
+    fill and stroke colours, and filters the dark one leaves out; anything else stops the build."""
+    a, b = _TOK.findall(light), _TOK.findall(dark)
+    assert "".join(a) == light and "".join(b) == dark
+    out, tags, keys = [], [], {}
+    want_name, cur = False, None
+
+    def key(prop, value):
+        return keys.setdefault((prop, value), f"d{len(keys) + 1}")
+
+    def emit(tok):
+        nonlocal want_name, cur
+        out.append(tok)
+        if want_name and re.match(r"[A-Za-z]", tok):
+            cur = [len(out), set()]
+            tags.append(cur)
+        want_name = tok == "<"
+
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op in ("equal", "replace") and i2 - i1 == j2 - j1:
+            for k in range(i2 - i1):
+                x, y = a[i1 + k], b[j1 + k]
+                if x != y:
+                    prop = a[i1 + k - 2]
+                    if a[i1 + k - 1] != "=" or prop not in ("fill", "stroke") or cur is None:
+                        raise ValueError(f"light and dark differ outside a colour: {x[:40]!r} vs {y[:40]!r}")
+                    cur[1].add(key(prop, y.strip("'\"")))
+                emit(x)
+        elif op == "delete" and re.fullmatch(r"(\s+filter='url\(#[\w-]+\)')+", "".join(a[i1:i2])):
+            cur[1].add(key("filter", "none"))
+            for x in a[i1:i2]:
+                emit(x)
+        else:
+            raise ValueError(f"light and dark differ in shape: {op} {''.join(a[i1:i2])[:60]!r} vs {''.join(b[j1:j2])[:60]!r}")
+    for pos, ks in reversed(tags):
+        if ks:
+            out.insert(pos, f' data-dk="{" ".join(sorted(ks, key=lambda s: int(s[1:])))}"')
+    rules = "".join(f'[data-dk~="{k}"]{{{p}:{v}}}' for (p, v), k in keys.items())
+    merged = "".join(out)
+    assert merged.count("</style>") == 1
+    return merged.replace("</style>", f"@media (prefers-color-scheme: dark){{{rules}}}</style>", 1)
+
+
+def write_themed(path, draw):
+    """Write draw("light") and draw("dark") as one SVG that follows the viewer's theme."""
+    return write(path, themed(draw("light"), draw("dark")))
 
 
 REDUCED_MOTION = ("@media (prefers-reduced-motion: reduce){.anim{animation:none!important;opacity:1!important;"
