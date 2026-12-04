@@ -7,7 +7,7 @@ A person still approves and sends every reply to a customer. Front Desk does eve
 > **Published as a reference, not a package.** Front Desk is in production and depends on our Gmail, HubSpot, Stripe and training platform, so it will not run as-is. The [excerpts](excerpts/) do run on their own: `npm test`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/front-desk/raw/main/assets/stats-dark.svg">
   <img src="assets/stats-light.svg" alt="11 systems connected, 4 scheduled jobs, 361 tests each naming the failure it guards, 406 inbox threads handled, 65 of 72 escalations raised and closed." width="100%">
 </picture>
 
@@ -32,14 +32,14 @@ Training customers write in about everything at once: which program, what it cos
 Before Front Desk, that is where things fell through. The first automated version died three days after launch and nobody noticed for six weeks, by which point 80 threads were untriaged and 22 had no reply from us at all. Website leads sat for up to eight days behind test submissions. Customers replied to an address nobody watched. One buyer was told three times in nineteen days that an invoice was on its way, and none existed. Every one of those is now a rule, and most of the rules are enforced in code: [the full log](docs/rules-from-failures.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/front-desk/raw/main/assets/timeline-dark.svg">
   <img src="assets/timeline-light.svg" alt="A timeline from July to December 2026: 24 failures, each now a rule, 17 of them enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
 </picture>
 
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/front-desk/raw/main/assets/flow-dark.svg">
   <img src="assets/flow-light.svg" alt="Eight steps: read, gather, decide, draft, a person sends it, act, verify, follow up. Sending is the only human step and counts as the approval. Decide can also escalate to Ryan's digest or skip with a reason." width="100%">
 </picture>
 
