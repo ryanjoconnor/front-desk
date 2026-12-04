@@ -1,0 +1,8 @@
+{
+  "name": "front-desk-case-study",
+  "private": true,
+  "description": "Runnable excerpts from Front Desk, an AI operator for customer email that drafts replies and carries out what they promise.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test excerpts/*.test.mjs" }
+}
