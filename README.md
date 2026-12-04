@@ -87,3 +87,5 @@ Name Tag, a separate job that runs twenty minutes before each website run, looks
 I am not an engineer by training. I designed Front Desk, set every rule in it and reviewed every change, and Claude Code wrote the code under that direction. It grew one rule at a time, and each rule traces back to a real email that showed it was needed: [the dated log](docs/rules-from-failures.md) has all of them.
 
 [The excerpts](excerpts/) are lightly edited copies of the production code: customer and colleague details are replaced, and imports are inlined so each file runs on its own. The logic is unchanged.
+
+The graphics on this page are drawn by code as well, so they rebuild when the numbers change: [graphics/](graphics/).
