@@ -1,4 +1,4 @@
-"""Shared drawing kit for the README graphics (Front Desk, Name Tag, Ad Shop).
+"""Shared drawing kit for the README graphics in this series of case studies.
 
 Matches ryanjoconnor.com: Hanken Grotesk, paper and ink, one red accent, and the
 per-agent card colors from the site's "AI agents I built" section.
@@ -100,19 +100,27 @@ REDUCED_MOTION = ("@media (prefers-reduced-motion: reduce){.anim{animation:none!
 
 
 def agent_hero(*, card, eyebrow_fill, label, name, subtitle, numeral, right, css="", title, desc,
-               W=1280, H=600, grain_opacity=0.09, name_size=108):
+               W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER, eyebrow="AI AGENTS I BUILT"):
     """The site's agent-card anatomy on the left, an agent-specific picture on the right.
 
-    `right` is SVG markup drawn in the right-hand half (x from 648)."""
-    p = PAPER
+    `right` is SVG markup drawn in the right-hand half (x from 648). `fg` is the card's
+    text colour (paper on the dark cards, ink on the paper one). A `name` given as a
+    list of two lines is set smaller, with the subtitle moved down to make room."""
+    p = fg
+    if isinstance(name, list):
+        nl = lines(66, 226, name, size=name_size, lh=round(name_size * 0.94), weight=600, fill=p, ls=-3)
+        sub_y = 226 + round(name_size * 0.94) * (len(name) - 1) + 58
+    else:
+        nl = text(66, 254, name, size=name_size, weight=600, fill=p, ls=-3.5)
+        sub_y = 318
     b = [f"<defs>{grain(opacity=grain_opacity)}<clipPath id='c'><rect width='{W}' height='{H}' rx='28'/></clipPath></defs>",
          f"<g clip-path='url(#c)'><rect width='{W}' height='{H}' fill='{card}'/><rect width='{W}' height='{H}' filter='url(#grain)'/></g>",
          f"<rect x='.5' y='.5' width='{W-1}' height='{H-1}' rx='28' fill='none' stroke='{p}' stroke-opacity='.10'/>",
-         text(72, 78, "AI AGENTS I BUILT", size=15, weight=700, fill=eyebrow_fill, ls=2.4),
+         text(72, 78, eyebrow, size=15, weight=700, fill=eyebrow_fill, ls=2.4),
          text(72, 128, label, size=17, weight=700, fill=p, ls=2.6, opacity=.82),
          f"<line x1='72' y1='148' x2='552' y2='148' stroke='{p}' stroke-opacity='.28'/>",
-         text(66, 254, name, size=name_size, weight=600, fill=p, ls=-3.5),
-         lines(72, 318, subtitle, size=33, lh=45, weight=400, fill=p, opacity=.74),
+         nl,
+         lines(72, sub_y, subtitle, size=33, lh=45, weight=400, fill=p, opacity=.74),
          text(60, 548, numeral, size=156, weight=700, fill=p, ls=-7),
          text(236, 536, "ryanjoconnor.com", size=17, weight=500, fill=p, opacity=.5),
          right]
