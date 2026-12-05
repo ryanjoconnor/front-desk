@@ -188,21 +188,3 @@ def agent_hero(*, card, eyebrow_fill, label, name, subtitle, right, css="", titl
          lines(72, sub_y + dy, subtitle, size=33, lh=45, weight=400, fill=p, opacity=.74),
          right]
     return svg(W, H, "\n".join(b), css=css + REDUCED_MOTION, title=title, desc=desc)
-
-
-def stat_strip(theme, items, *, title, desc, W=1200, H=190):
-    """A row of big numbers on rules, like the site's stats. items: (big, small_or_None, [label rows])."""
-    t = THEMES[theme]
-    b = []
-    n = len(items)
-    gap = 30
-    cw = (W - 12 - gap * (n - 1)) / n
-    for i, (big, small, label) in enumerate(items):
-        x = round(i * (cw + gap) + 6, 1)
-        b.append(f"<line x1='{x}' y1='12' x2='{x+cw:.1f}' y2='12' stroke='{t['ink']}' stroke-opacity='.85' stroke-width='2'/>")
-        if i == 0:
-            b.append(f"<line x1='{x}' y1='12' x2='{x+40}' y2='12' stroke='{RED}' stroke-width='4'/>")
-        b.append(f"<text x='{x}' y='92' font-size='66' font-weight='600' fill='{t['ink']}' letter-spacing='-2.5'>{esc(big)}"
-                 + (f"<tspan font-size='34' fill='{t['muted']}' letter-spacing='-0.5'>{esc(small)}</tspan>" if small else "") + "</text>")
-        b.append(lines(x, 130, label, size=18, lh=25, weight=500, fill=t["muted"]))
-    return svg(W, H, "\n".join(b), title=title, desc=desc)

@@ -6,10 +6,8 @@ A person still approves and sends every reply to a customer. Front Desk does eve
 
 > **Published as a reference, not a package.** Front Desk is in production and depends on our Gmail, HubSpot, Stripe and training platform, so it will not run as-is. The [excerpts](excerpts/) do run on their own: `npm test`.
 
-<img src="assets/stats.svg" alt="11 systems connected, 4 scheduled jobs, 361 tests each naming the failure it guards, 406 inbox threads handled, 65 of 72 escalations raised and closed." width="100%">
-
 <details>
-<summary><b>The 11 systems, and the rest of the numbers</b></summary>
+<summary><b>The 11 systems, and the details</b></summary>
 
 | | |
 |---|---|
@@ -18,7 +16,7 @@ A person still approves and sends every reply to a customer. Front Desk does eve
 | **Scheduled jobs** | 4: website replies and inbox triage eight times a day each, follow-through and my digest replies every 10 minutes |
 | **Code** | About 9,200 lines and 361 automated tests, each test naming the real failure it guards |
 | **Changes** | 79 since 9 September 2026 |
-| **On its records (December 2026)** | 406 inbox threads handled, 35 website leads answered, 72 escalations raised (65 closed), 79 customer conversations tracked |
+| **On its records (December 2026)** | 90% of the escalations it raised are closed |
 
 </details>
 

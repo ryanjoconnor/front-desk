@@ -53,29 +53,6 @@ def hero():
                       desc="A reply sent by Ryan promising a seat move, followed by three actions Front Desk took on its own within ten minutes: it moved the seat, checked the platform shows it, and noted it on the HubSpot deal.")
 
 
-def stats(theme):
-    t = THEMES[theme]
-    W, H = 1200, 190
-    items = [
-        ("11", None, ["systems connected"]),
-        ("4", None, ["scheduled jobs"]),
-        ("361", None, ["tests, each naming", "the failure it guards"]),
-        ("406", None, ["inbox threads", "handled"]),
-        ("65", "/72", ["escalations raised", "and closed"]),
-    ]
-    b = []
-    cw, gap = 216, 30
-    for i, (big, small, label) in enumerate(items):
-        x = i * (cw + gap) + 6
-        b.append(f"<line x1='{x}' y1='12' x2='{x+cw}' y2='12' stroke='{t['ink']}' stroke-opacity='.85' stroke-width='2'/>")
-        if i == 0:
-            b.append(f"<line x1='{x}' y1='12' x2='{x+40}' y2='12' stroke='{RED}' stroke-width='4'/>")
-        b.append(f"<text x='{x}' y='92' font-size='66' font-weight='600' fill='{t['ink']}' letter-spacing='-2.5'>{esc(big)}"
-                 + (f"<tspan font-size='34' fill='{t['muted']}' letter-spacing='-0.5'>{esc(small)}</tspan>" if small else "") + "</text>")
-        b.append(lines(x, 130, label, size=18, lh=25, weight=500, fill=t["muted"]))
-    return svg(W, H, "\n".join(b),
-               title="Front Desk at a glance",
-               desc="11 systems connected, 4 scheduled jobs, 361 tests each naming the failure it guards, 406 inbox threads handled, 65 of 72 escalations raised and closed.")
 
 
 def flow(theme):
@@ -274,7 +251,6 @@ def timeline(theme, md_path):
 if __name__ == "__main__":
     log = sys.argv[2] if len(sys.argv) > 2 else str(pathlib.Path(__file__).resolve().parent.parent / "docs" / "rules-from-failures.md")
     write(f"{OUT}/hero.svg", hero())
-    write_themed(f"{OUT}/stats.svg", stats)
     write_themed(f"{OUT}/flow.svg", flow)
     write_themed(f"{OUT}/timeline.svg", lambda th: timeline(th, log))
     print("wrote", OUT)
