@@ -47,7 +47,7 @@ def hero():
         b.append(text(x + w - 16, yy + 6.5, t, size=15, weight=500, fill=p, opacity=.5, anchor="end"))
         b.append("</g>")
     return agent_hero(card=CARD, eyebrow_fill=RED, label="CUSTOMERS", name="Front Desk",
-                      subtitle=["Answers customer email, then does", "what the reply promised."], numeral="01",
+                      subtitle=["Answers customer email, then does", "what the reply promised."],
                       right="\n".join(b), css=css,
                       title="Front Desk: answers customer email, then does what the reply promised.",
                       desc="A reply sent by Ryan promising a seat move, followed by three actions Front Desk took on its own within ten minutes: it moved the seat, checked the platform shows it, and noted it on the HubSpot deal.")

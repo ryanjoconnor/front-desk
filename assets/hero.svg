@@ -13,14 +13,12 @@ text{font-family:'Hanken','Helvetica Neue',Arial,sans-serif;}
 </filter><clipPath id='c'><rect width='1280' height='600' rx='28'/></clipPath></defs>
 <g clip-path='url(#c)'><rect width='1280' height='600' fill='#262625'/><rect width='1280' height='600' filter='url(#grain)'/></g>
 <rect x='.5' y='.5' width='1279' height='599' rx='28' fill='none' stroke='#f1efea' stroke-opacity='.10'/>
-<text x="72" y="78" font-size="15" font-weight="700" fill="#e2462b" text-anchor="start" letter-spacing="2.4">AI AGENTS I BUILT</text>
-<text x="72" y="128" font-size="17" font-weight="700" fill="#f1efea" text-anchor="start" letter-spacing="2.6" opacity="0.82">CUSTOMERS</text>
-<line x1='72' y1='148' x2='552' y2='148' stroke='#f1efea' stroke-opacity='.28'/>
-<text x="66" y="254" font-size="108" font-weight="600" fill="#f1efea" text-anchor="start" letter-spacing="-3.5">Front Desk</text>
-<text x="72" y="318" font-size="33" font-weight="400" fill="#f1efea" text-anchor="start" opacity="0.74">Answers customer email, then does</text>
-<text x="72" y="363" font-size="33" font-weight="400" fill="#f1efea" text-anchor="start" opacity="0.74">what the reply promised.</text>
-<text x="60" y="548" font-size="156" font-weight="700" fill="#f1efea" text-anchor="start" letter-spacing="-7">01</text>
-<text x="236" y="536" font-size="17" font-weight="500" fill="#f1efea" text-anchor="start" opacity="0.5">ryanjoconnor.com</text>
+<text x="72" y="165" font-size="15" font-weight="700" fill="#e2462b" text-anchor="start" letter-spacing="2.4">AI AGENTS I BUILT</text>
+<text x="72" y="215" font-size="17" font-weight="700" fill="#f1efea" text-anchor="start" letter-spacing="2.6" opacity="0.82">CUSTOMERS</text>
+<line x1='72' y1='235' x2='552' y2='235' stroke='#f1efea' stroke-opacity='.28'/>
+<text x="66" y="341" font-size="108" font-weight="600" fill="#f1efea" text-anchor="start" letter-spacing="-3.5">Front Desk</text>
+<text x="72" y="405" font-size="33" font-weight="400" fill="#f1efea" text-anchor="start" opacity="0.74">Answers customer email, then does</text>
+<text x="72" y="450" font-size="33" font-weight="400" fill="#f1efea" text-anchor="start" opacity="0.74">what the reply promised.</text>
 <rect x='648' y='72' width='560' height='238' rx='18' fill='#f1efea'/>
 <circle cx='688' cy='116' r='18' fill='#161616'/>
 <text x="688" y="122" font-size="13" font-weight="700" fill="#f1efea" text-anchor="middle" letter-spacing="0.6">RO</text>

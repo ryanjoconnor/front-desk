@@ -157,30 +157,35 @@ REDUCED_MOTION = ("@media (prefers-reduced-motion: reduce){.anim{animation:none!
                   "transform:none!important}.lit{display:none}}")
 
 
-def agent_hero(*, card, eyebrow_fill, label, name, subtitle, numeral, right, css="", title, desc,
+def agent_hero(*, card, eyebrow_fill, label, name, subtitle, right, css="", title, desc,
                W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER, eyebrow="AI AGENTS I BUILT"):
     """The site's agent-card anatomy on the left, an agent-specific picture on the right.
 
     `right` is SVG markup drawn in the right-hand half (x from 648). `fg` is the card's
     text colour (paper on the dark cards, ink on the paper one). A `name` given as a
-    list of two lines is set smaller, with the subtitle moved down to make room."""
+    list of two lines is set smaller, with the subtitle moved down to make room.
+    The left-hand text is centred top to bottom, level with the picture beside it."""
     p = fg
     if isinstance(name, list):
-        nl = lines(66, 226, name, size=name_size, lh=round(name_size * 0.94), weight=600, fill=p, ls=-3)
-        sub_y = 226 + round(name_size * 0.94) * (len(name) - 1) + 58
+        name_y = 226
+        sub_y = name_y + round(name_size * 0.94) * (len(name) - 1) + 58
     else:
-        nl = text(66, 254, name, size=name_size, weight=600, fill=p, ls=-3.5)
-        sub_y = 318
+        name_y, sub_y = 254, 318
+    top = 78 - 12                                  # cap height of the eyebrow
+    bottom = sub_y + 45 * (len(subtitle) - 1) + 9  # descenders of the subtitle's last line
+    dy = round(H / 2 + 6 - (top + bottom) / 2)
+    if isinstance(name, list):
+        nl = lines(66, name_y + dy, name, size=name_size, lh=round(name_size * 0.94), weight=600, fill=p, ls=-3)
+    else:
+        nl = text(66, name_y + dy, name, size=name_size, weight=600, fill=p, ls=-3.5)
     b = [f"<defs>{grain(opacity=grain_opacity)}<clipPath id='c'><rect width='{W}' height='{H}' rx='28'/></clipPath></defs>",
          f"<g clip-path='url(#c)'><rect width='{W}' height='{H}' fill='{card}'/><rect width='{W}' height='{H}' filter='url(#grain)'/></g>",
          f"<rect x='.5' y='.5' width='{W-1}' height='{H-1}' rx='28' fill='none' stroke='{p}' stroke-opacity='.10'/>",
-         text(72, 78, eyebrow, size=15, weight=700, fill=eyebrow_fill, ls=2.4),
-         text(72, 128, label, size=17, weight=700, fill=p, ls=2.6, opacity=.82),
-         f"<line x1='72' y1='148' x2='552' y2='148' stroke='{p}' stroke-opacity='.28'/>",
+         text(72, 78 + dy, eyebrow, size=15, weight=700, fill=eyebrow_fill, ls=2.4),
+         text(72, 128 + dy, label, size=17, weight=700, fill=p, ls=2.6, opacity=.82),
+         f"<line x1='72' y1='{148 + dy}' x2='552' y2='{148 + dy}' stroke='{p}' stroke-opacity='.28'/>",
          nl,
-         lines(72, sub_y, subtitle, size=33, lh=45, weight=400, fill=p, opacity=.74),
-         text(60, 548, numeral, size=156, weight=700, fill=p, ls=-7),
-         text(236, 536, "ryanjoconnor.com", size=17, weight=500, fill=p, opacity=.5),
+         lines(72, sub_y + dy, subtitle, size=33, lh=45, weight=400, fill=p, opacity=.74),
          right]
     return svg(W, H, "\n".join(b), css=css + REDUCED_MOTION, title=title, desc=desc)
 
