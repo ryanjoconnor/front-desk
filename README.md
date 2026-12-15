@@ -4,7 +4,7 @@ Front Desk is the customer ops team for Superintelligent's training business, ru
 
 So now Front Desk reads every customer email and website enquiry, drafts my reply, and then does what the reply promised: the invoice, the seat move, the access extension, the follow-up. I still approve and send every reply. It handles everything around that, so nothing we promise depends on someone remembering. And every miss along the way became a rule, most of them enforced in code ([the full log](docs/rules-from-failures.md)).
 
-<img src="assets/timeline.svg" alt="A timeline from July to December 2026: 24 failures, each now a rule, 17 of them enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
+<img src="assets/timeline.svg" alt="A timeline from July to December 2026: every failure became a rule, and most are enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
 
 <br>
 
