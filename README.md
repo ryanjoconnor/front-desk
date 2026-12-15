@@ -1,14 +1,8 @@
 <img src="assets/hero.svg" width="100%" alt="Front Desk: answers customer email, then does what the reply promised. A reply Ryan sent promises a seat move; within ten minutes Front Desk moves the seat, checks the platform shows it, and notes it on the HubSpot deal.">
 
-Front Desk is the customer ops team for Superintelligent's training business, run by agents. It reads every customer email and website enquiry, drafts my reply, and then does what the reply promised: the invoice, the seat move, the access extension, the follow-up.
+Front Desk is the customer ops team for Superintelligent's training business, run by agents. I built it because training customers ask about everything at once: pricing for 12 people, an invoice their AP team can file, a seat sent to the wrong address, a cohort that no longer works. The answers live in four different systems, and most of them end with a change someone has to make after the email goes out. That's exactly where things fell through. The low point: one buyer was told three times in nineteen days that an invoice was on its way, and it never existed.
 
-I still approve and send every reply. Front Desk handles everything around it, so nothing we promise depends on someone remembering.
-
-<br>
-
-## Why I built it
-
-Training customers ask about everything at once: pricing for 12 people, an invoice their AP team can file, a seat sent to the wrong address, a cohort that no longer works. The answers live in four different systems, and most of them end with a change someone has to make after the email goes out. That's exactly where things fell through. The low point: one buyer was told three times in nineteen days that an invoice was on its way, and it never existed. Every miss like that is now a rule, most of them enforced in code ([the full log](docs/rules-from-failures.md)).
+So now Front Desk reads every customer email and website enquiry, drafts my reply, and then does what the reply promised: the invoice, the seat move, the access extension, the follow-up. I still approve and send every reply. It handles everything around that, so nothing we promise depends on someone remembering. And every miss along the way became a rule, most of them enforced in code ([the full log](docs/rules-from-failures.md)).
 
 <img src="assets/timeline.svg" alt="A timeline from July to December 2026: 24 failures, each now a rule, 17 of them enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
 
