@@ -1,6 +1,6 @@
 <img src="assets/hero.svg" width="100%" alt="Front Desk: running customer success, end to end. A reply Ryan sent promises a seat move; within ten minutes Front Desk moves the seat, checks the platform shows it, and notes it on the HubSpot deal.">
 
-Front Desk is the customer ops agent team for Superintelligent's training business. It's purpose-built to handle complex requests from enterprise buyers. Front Desk can handle any combination of actions around procurement, or invoicing (for example, providing Superintelligent W-9 upon request, or canceling and reissuing an existing invoice to accommodate an increase or a decrease in purchases). It moves users in and out of different trainings, and answer questions about the product itself - all while making sure that our CRM and Stripe records are clean. The trigger for all this? It simply reads the customer's email, verifies that it's in fact coming from a customer based on our HubSpot records, then outlines what it's doing to solve the issue as a response written by me. When I review the draft and send it, the agent uses that as its signal to execute everything it promised in that email. And every miss along the way became a rule, most of them enforced in code ([the full log](docs/rules-from-failures.md)).
+Front Desk is the customer ops agent team for Superintelligent's training business. It's purpose-built to handle complex requests from enterprise buyers. Front Desk can handle any combination of actions around procurement, or invoicing (for example, providing Superintelligent W-9 upon request, or canceling and reissuing an existing invoice to accommodate an increase or a decrease in purchases). It moves users in and out of different trainings, and answer questions about the product itself - all while making sure that our CRM and Stripe records are clean. The trigger for all this? It simply reads the customer's email, verifies that it's in fact coming from a customer based on our HubSpot records, then outlines what it's doing to solve the issue as a response written by me. When I review the draft and send it, the agent uses that as its signal to execute everything it promised in that email. As always, mistakes become rules enforced in code.
 
 <img src="assets/timeline.svg" alt="A timeline from July to December 2026: every failure became a rule, and most are enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
 
@@ -8,7 +8,7 @@ Front Desk is the customer ops agent team for Superintelligent's training busine
 
 ## How it works
 
-Every thread follows the same path, and only one step is mine: the send. [Name Tag](https://github.com/ryanjoconnor/name-tag) runs first, so when someone writes from a Gmail address, Front Desk still knows who they are and where they work.
+Every thread follows the same path, and only one step is mine: the send. When someone submits a personal email address [Name Tag](https://github.com/ryanjoconnor/name-tag) runs first - this way, we can build a professional profile for them for later.
 
 <img src="assets/flow.svg" alt="Eight steps: read, gather, decide, draft, a person sends it, act, verify, follow up. Sending is the only human step and counts as the approval. Decide can also escalate to Ryan's digest or skip with a reason." width="100%">
 
