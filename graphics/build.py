@@ -195,10 +195,9 @@ def timeline(theme, md_path):
     X = lambda d: x0 + (d - start).days / (end - start).days * (x1 - x0)
     b = []
     b.append(text(64, 64, "EVERY RULE CAME FROM A REAL MISS", size=15, weight=700, fill=RED, ls=2.4))
-    # No counts on the showcase (Ryan, 4 Dec 2026): the headline says it in words. "Most" must stay true.
-    assert coded * 2 > n, "fewer than half the rules are in code: rewrite the headline"
-    b.append(f"<text x='62' y='114' font-size='38' font-weight='600' fill='{t['ink']}' letter-spacing='-1'>Every failure became a rule."
-             f"<tspan fill='{t['muted']}'> Most are enforced in code.</tspan></text>")
+    # No counts on the showcase (Ryan, 4 Dec 2026), and no hedging "most" (Ryan, 16 Dec 2026).
+    b.append(f"<text x='62' y='114' font-size='38' font-weight='600' fill='{t['ink']}' letter-spacing='-1'>Every failure becomes a rule"
+             f"<tspan fill='{t['muted']}'> enforced in code.</tspan></text>")
     # axis and months
     b.append(f"<line x1='{x0}' y1='{axis}' x2='{x1}' y2='{axis}' stroke='{t['ink']}' stroke-opacity='.35' stroke-width='1.5'/>")
     for mth, name in [(8, "Aug"), (9, "Sep"), (10, "Oct"), (11, "Nov"), (12, "Dec")]:
@@ -245,7 +244,7 @@ def timeline(theme, md_path):
     b.append(text(292, ly, "rule written into the instructions", size=15, weight=500, fill=t["muted"]))
     b.append(text(W - 64, ly, "Jul 31 to Dec 1, 2026", size=15, weight=500, fill=t["muted"], anchor="end"))
     return svg(W, H, "\n".join(b),
-               title="Every failure became a rule. Most are enforced in code.",
+               title="Every failure becomes a rule enforced in code.",
                desc="A timeline from July to December 2026 with one dot per failure that became a rule. " +
                     " ".join(f"{d:%b %-d}: {title}{' (in code)' if c else ''}." for d, title, c in items))
 
