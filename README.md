@@ -29,7 +29,7 @@ Most "AI writes your email" tools stop at the draft. The real work is everything
 
 | Front Desk handles it | Always comes to me |
 |---|---|
-| Creating and sending invoices, and [it can't promise one that doesn't exist](excerpts/never-promise-an-invoice.mjs) | Refunds and credits |
+| Creating and sending invoices, but [it can't promise one that doesn't exist](excerpts/never-promise-an-invoice.mjs) | Refunds and credits |
 | Reissuing expired invoices | Cancelling an invoice outright |
 | Paid-invoice PDFs with the buyer's company and tax details | Discounts beyond the standing rule |
 | Discount codes for buyers who qualify | Program switches |
