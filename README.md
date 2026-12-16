@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Front Desk: answers customer email, then does what the reply promised. A reply Ryan sent promises a seat move; within ten minutes Front Desk moves the seat, checks the platform shows it, and notes it on the HubSpot deal.">
+<img src="assets/hero.svg" width="100%" alt="Front Desk: the email is the easy part. It keeps the promise. A reply Ryan sent promises a seat move; within ten minutes Front Desk moves the seat, checks the platform shows it, and notes it on the HubSpot deal.">
 
 Front Desk is the customer ops team for Superintelligent's training business, run by agents. I built it because training customers ask about everything at once: pricing for 12 people, an invoice their AP team can file, a seat sent to the wrong address, a cohort that no longer works. The answers live in four different systems, and most of them end with a change someone has to make after the email goes out. That's exactly where things fell through. The low point: one buyer was told three times in nineteen days that an invoice was on its way, and it never existed.
 
