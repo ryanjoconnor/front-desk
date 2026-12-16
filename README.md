@@ -2,7 +2,7 @@
 
 Front Desk is the customer ops agent team for Superintelligent's training business. It's purpose-built to handle complex requests from enterprise buyers. Front Desk can handle any combination of actions around procurement, or invoicing (for example, providing Superintelligent W-9 upon request, or canceling and reissuing an existing invoice to accommodate an increase or a decrease in purchases). It moves users in and out of different trainings, and answer questions about the product itself - all while making sure that our CRM and Stripe records are clean. The trigger for all this? It simply reads the customer's email, verifies that it's in fact coming from a customer based on our HubSpot records, then outlines what it's doing to solve the issue as a response written by me. When I review the draft and send it, the agent uses that as its signal to execute everything it promised in that email. As always, mistakes become rules enforced in code.
 
-<img src="assets/timeline.svg" alt="A timeline from July to December 2026: every failure became a rule, and most are enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
+<img src="assets/timeline.svg" alt="A timeline from July to December 2026: every failure becomes a rule enforced in code. It starts with six weeks in which nobody noticed the first version had died." width="100%">
 
 <br>
 

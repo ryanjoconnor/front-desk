@@ -189,7 +189,6 @@ def timeline(theme, md_path):
     t = THEMES[theme]
     W, H = 1200, 470
     items = failures(md_path)
-    n, coded = len(items), sum(1 for i in items if i[2])
     start, end = datetime.date(2026, 7, 24), datetime.date(2026, 12, 6)
     x0, x1, axis = 70, 1130, 352
     X = lambda d: x0 + (d - start).days / (end - start).days * (x1 - x0)
@@ -219,10 +218,8 @@ def timeline(theme, md_path):
         y = axis - 18 - k * 21
         top = pos.get(d)
         pos[d] = (x, min(y, top[1]) if top else y)
-        if code:
-            b.append(f"<circle cx='{x:.1f}' cy='{y}' r='8.5' fill='{RED}'/>")
-        else:
-            b.append(f"<circle cx='{x:.1f}' cy='{y}' r='7.5' fill='{t['bg'] if theme=='dark' else PAPER}' stroke='{t['ink']}' stroke-opacity='.75' stroke-width='2'/>")
+        # one kind of dot: the code/instructions split is not drawn (Ryan, 16 Dec 2026: drop the legend)
+        b.append(f"<circle cx='{x:.1f}' cy='{y}' r='8.5' fill='{RED}'/>")
     # call-outs: (date, text, label y, anchor)
     calls = [
         (datetime.date(2026, 7, 31), ["Jul 31", "The first version died", "and nobody noticed"], 196, "start"),
@@ -236,17 +233,12 @@ def timeline(theme, md_path):
         tx = x + (10 if anchor == "start" else -10)
         b.append(text(tx, ly, rows[0], size=14, weight=700, fill=RED, ls=1, anchor=anchor))
         b.append(lines(tx, ly + 24, rows[1:], size=16.5, lh=22, weight=500, fill=t["ink"], anchor=anchor))
-    # legend
     ly = H - 34
-    b.append(f"<circle cx='76' cy='{ly-5}' r='7.5' fill='{RED}'/>")
-    b.append(text(92, ly, "rule enforced in code", size=15, weight=500, fill=t["muted"]))
-    b.append(f"<circle cx='276' cy='{ly-5}' r='6.5' fill='none' stroke='{t['ink']}' stroke-opacity='.75' stroke-width='2'/>")
-    b.append(text(292, ly, "rule written into the instructions", size=15, weight=500, fill=t["muted"]))
     b.append(text(W - 64, ly, "Jul 31 to Dec 1, 2026", size=15, weight=500, fill=t["muted"], anchor="end"))
     return svg(W, H, "\n".join(b),
                title="Every failure becomes a rule enforced in code.",
                desc="A timeline from July to December 2026 with one dot per failure that became a rule. " +
-                    " ".join(f"{d:%b %-d}: {title}{' (in code)' if c else ''}." for d, title, c in items))
+                    " ".join(f"{d:%b %-d}: {title}." for d, title, c in items))
 
 
 if __name__ == "__main__":
